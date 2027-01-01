@@ -5,7 +5,7 @@ from langchain_core.messages import AIMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 
-from triage.agent import Diagnosis, Next, build, handle, problem_of
+from triage.agent import Diagnosis, Next, build, handle, labels, problem_of
 from triage.baselines import last_change
 from triage.world import CALLS, CAUSES, RUNBOOK, exam, make
 
@@ -89,8 +89,31 @@ def test_an_answer_that_contradicts_the_facts_goes_back_with_the_reason():
 def test_invented_evidence_calls_a_person_and_touches_nothing():
     incident = by_id("disk-full-100")
     lie = Diagnosis(service=incident.service, cause="disk full", evidence=["L-nowhere-9"], summary="")
-    out = handle(incident, Watch(incident, lie, lie))
+    out = handle(incident, Watch(incident, lie, lie, lie))
     assert out["status"] == "person called" and incident.actions == []
+
+
+def test_a_trail_that_was_left_too_early_is_followed_to_its_end():
+    incident = by_id("slow-query-100")
+    first = incident.alert["service"]
+    early = Diagnosis(service=first, cause="slow query", evidence=[f"[M-{first}-1] errors: many"], summary="")
+
+    class Hasty(Watch):
+        def with_structured_output(self, schema, include_raw):
+            form = super().with_structured_output(schema, include_raw)
+            if schema is not Next:
+                return form
+            return type(
+                "Done", (), {"invoke": lambda _, m: {"parsed": Next(why="", service="done"), "raw": AIMessage("")}}
+            )()
+
+    out = handle(incident, Hasty(incident, early, early))
+    assert out["status"] == "solved" and len(incident.actions) == 1
+    assert incident.service in out["seen"]
+
+
+def test_whole_lines_as_evidence_are_cut_down_to_their_labels():
+    assert labels(["[M-web-1] errors: 0.7%", "L-card-gateway-2", "L-card-gateway-2"]) == ["M-web-1", "L-card-gateway-2"]
 
 
 def test_without_the_guard_the_wrong_action_happens():

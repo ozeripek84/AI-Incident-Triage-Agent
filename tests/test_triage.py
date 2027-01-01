@@ -73,7 +73,7 @@ def test_most_wrong_diagnoses_are_caught_by_the_facts():
         for cause in CAUSES:
             if cause != incident.cause:
                 d = {"service": incident.service, "cause": cause, "evidence": [f"M-{incident.service}-1"]}
-                caught, total = caught + bool(problem_of(d, seen, 20)), total + 1
+                caught, total = caught + bool(problem_of(d, seen)), total + 1
     assert caught / total > 0.9
 
 

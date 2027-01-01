@@ -94,7 +94,7 @@ def _now(lines: dict[str, str], name: str) -> tuple[float, float]:
     return (numbers[0], numbers[1]) if len(numbers) >= 2 else (0.0, 0.0)
 
 
-def problem_of(d: dict, seen: dict[str, dict[str, str]], began: int) -> str:
+def problem_of(d: dict, seen: dict[str, dict[str, str]]) -> str:
     """Does the diagnosis fit what was seen? Empty text if yes."""
     service, cause, known = d["service"], d["cause"], {k for lines in seen.values() for k in lines}
     if service not in seen:
@@ -154,15 +154,16 @@ def build(model: BaseChatModel, incident: Incident, ask_person: bool = False, gu
             ask += "\n\nAlready tried, without success: " + "; ".join(state["tried"])
         if state.get("problem"):
             last = state["diagnosis"]
-            ask += f"\n\nYour last answer was {last.get('cause')} in {last.get('service')}. It was rejected: {state['problem']}."
+            ask += f"\n\nYour last answer was {last.get('cause')} in {last.get('service')}."
+            ask += f" It was rejected: {state['problem']}."
         found, used = call(Diagnosis, NAME.format(guide=GUIDE), ask)
         return {"diagnosis": found.model_dump() if found else {}, "tokens": used, "path": ["diagnose"]}
 
     def check(state: State) -> dict:
         d = state["diagnosis"]
-        problem = (
-            "there was no answer" if not d else problem_of(d, state["seen"], incident.alert["began"]) if guard else ""
-        )
+        problem = "" if d else "there was no answer"
+        if d and guard:
+            problem = problem_of(d, state["seen"])
         again = state.get("repairs", 0) + bool(problem)
         return {
             "problem": problem,

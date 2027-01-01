@@ -1,0 +1,1242 @@
+{
+ "system": "last_change",
+ "model": "none",
+ "seed": 0,
+ "temperature": 0,
+ "rows": [
+  {
+   "id": "bad-deploy-0",
+   "cause": "bad deploy",
+   "service": "payments",
+   "alert": {
+    "service": "web",
+    "text": "web: errors at 31%",
+    "began": 17
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "bad-config-0",
+   "cause": "bad config",
+   "service": "accounts",
+   "alert": {
+    "service": "web",
+    "text": "web: errors at 29%",
+    "began": 14
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "web",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "web"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "connection-leak-0",
+   "cause": "connection leak",
+   "service": "payments",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 4861 ms",
+    "began": 13
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "memory-leak-0",
+   "cause": "memory leak",
+   "service": "checkout",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: latency at 3957 ms",
+    "began": 34
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "disk-full-0",
+   "cause": "disk full",
+   "service": "catalog-db",
+   "alert": {
+    "service": "catalog-db",
+    "text": "catalog-db: errors at 63%",
+    "began": 29
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "catalog-db",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "catalog-db"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "expired-certificate-0",
+   "cause": "expired certificate",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: errors at 89%",
+    "began": 32
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "provider-down-0",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "card-gateway",
+    "text": "card-gateway: latency at 14177 ms",
+    "began": 20
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "traffic-spike-0",
+   "cause": "traffic spike",
+   "service": "search",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 5976 ms",
+    "began": 17
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "slow-query-0",
+   "cause": "slow query",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 4662 ms",
+    "began": 27
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "accounts"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "bad-deploy-1",
+   "cause": "bad deploy",
+   "service": "checkout",
+   "alert": {
+    "service": "web",
+    "text": "web: errors at 20%",
+    "began": 28
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "bad-config-1",
+   "cause": "bad config",
+   "service": "payments",
+   "alert": {
+    "service": "payments",
+    "text": "payments: errors at 77%",
+    "began": 21
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "payments",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "payments"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "connection-leak-1",
+   "cause": "connection leak",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 6549 ms",
+    "began": 27
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "accounts"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "memory-leak-1",
+   "cause": "memory leak",
+   "service": "mailer",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 3712 ms",
+    "began": 24
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "disk-full-1",
+   "cause": "disk full",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 63%",
+    "began": 32
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "expired-certificate-1",
+   "cause": "expired certificate",
+   "service": "mailer",
+   "alert": {
+    "service": "mailer",
+    "text": "mailer: errors at 87%",
+    "began": 22
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "mailer",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "mailer"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "provider-down-1",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "payments",
+    "text": "payments: latency at 5091 ms",
+    "began": 19
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "payments",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "payments"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "traffic-spike-1",
+   "cause": "traffic spike",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 5219 ms",
+    "began": 30
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "slow-query-1",
+   "cause": "slow query",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 5693 ms",
+    "began": 26
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "bad-deploy-2",
+   "cause": "bad deploy",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: errors at 51%",
+    "began": 31
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "search",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "search"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "bad-config-2",
+   "cause": "bad config",
+   "service": "payments",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 45%",
+    "began": 22
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "connection-leak-2",
+   "cause": "connection leak",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: latency at 6696 ms",
+    "began": 33
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "memory-leak-2",
+   "cause": "memory leak",
+   "service": "search",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 3020 ms",
+    "began": 17
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "disk-full-2",
+   "cause": "disk full",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: errors at 50%",
+    "began": 28
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "expired-certificate-2",
+   "cause": "expired certificate",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 78%",
+    "began": 17
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "checkout",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "checkout"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "provider-down-2",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: latency at 4443 ms",
+    "began": 34
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "traffic-spike-2",
+   "cause": "traffic spike",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: latency at 4520 ms",
+    "began": 31
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "slow-query-2",
+   "cause": "slow query",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts-db",
+    "text": "accounts-db: latency at 17908 ms",
+    "began": 13
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "bad-deploy-3",
+   "cause": "bad deploy",
+   "service": "payments",
+   "alert": {
+    "service": "payments",
+    "text": "payments: errors at 30%",
+    "began": 31
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "payments",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "payments"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "bad-config-3",
+   "cause": "bad config",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 39%",
+    "began": 14
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "checkout",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "checkout"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "connection-leak-3",
+   "cause": "connection leak",
+   "service": "checkout",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 5785 ms",
+    "began": 32
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "memory-leak-3",
+   "cause": "memory leak",
+   "service": "accounts",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 4405 ms",
+    "began": 30
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "web",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "web"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "disk-full-3",
+   "cause": "disk full",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: errors at 43%",
+    "began": 14
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "accounts"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "expired-certificate-3",
+   "cause": "expired certificate",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 65%",
+    "began": 13
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "checkout",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "checkout"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "provider-down-3",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "card-gateway",
+    "text": "card-gateway: latency at 10885 ms",
+    "began": 21
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "traffic-spike-3",
+   "cause": "traffic spike",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 2595 ms",
+    "began": 25
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "slow-query-3",
+   "cause": "slow query",
+   "service": "orders-db",
+   "alert": {
+    "service": "orders-db",
+    "text": "orders-db: latency at 10938 ms",
+    "began": 23
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "orders-db",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "orders-db"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "false-alarm-0",
+   "cause": "false alarm",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: latency above 2000 ms",
+    "began": 21
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "false-alarm-1",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: no requests",
+    "began": 15
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "accounts"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "false-alarm-2",
+   "cause": "false alarm",
+   "service": "mailer",
+   "alert": {
+    "service": "mailer",
+    "text": "mailer: no data",
+    "began": 12
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "mailer"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "false-alarm-3",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency above 2000 ms",
+    "began": 20
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "accounts"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "false-alarm-4",
+   "cause": "false alarm",
+   "service": "checkout",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: no requests",
+    "began": 16
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "solved",
+   "diagnosis": {
+    "service": "checkout",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "checkout"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "false-alarm-5",
+   "cause": "false alarm",
+   "service": "mailer",
+   "alert": {
+    "service": "mailer",
+    "text": "mailer: no data",
+    "began": 23
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "mailer"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "false-alarm-6",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency above 2000 ms",
+    "began": 30
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "false-alarm-7",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: no requests",
+    "began": 33
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "accounts"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "false-alarm-8",
+   "cause": "false alarm",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: no data",
+    "began": 23
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "solved",
+   "diagnosis": {
+    "service": "search",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "search"
+    ]
+   ],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "false-alarm-9",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency above 2000 ms",
+    "began": 16
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {},
+   "actions": [],
+   "path": [],
+   "problem": "",
+   "error": "",
+   "tokens": 0,
+   "seconds": 0.0
+  }
+ ]
+}

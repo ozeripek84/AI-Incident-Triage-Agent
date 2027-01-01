@@ -1,0 +1,2001 @@
+{
+ "system": "agent",
+ "model": "qwen3.5:4b",
+ "seed": 1,
+ "temperature": 0.7,
+ "rows": [
+  {
+   "id": "bad-deploy-0",
+   "cause": "bad deploy",
+   "service": "payments",
+   "alert": {
+    "service": "web",
+    "text": "web: errors at 31%",
+    "began": 17
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "checkout",
+    "evidence": [
+     "L-checkout-2"
+    ],
+    "cause": "provider down",
+    "summary": "The checkout service logs errors calling 'payments' with a 500 response, indicating the external provider (card-gateway) is not answering. The root cause lies in the payments service."
+   },
+   "actions": [],
+   "path": [
+    "look web",
+    "where",
+    "look checkout",
+    "where",
+    "diagnose",
+    "check",
+    "look payments",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "checkout only suffers: its log says that the call to payments failed. Look at payments",
+   "error": "",
+   "tokens": 6491,
+   "seconds": 144.9
+  },
+  {
+   "id": "bad-config-0",
+   "cause": "bad config",
+   "service": "accounts",
+   "alert": {
+    "service": "web",
+    "text": "web: errors at 29%",
+    "began": 14
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "web",
+    "evidence": [
+     "C-accounts-1"
+    ],
+    "cause": "bad deploy",
+    "summary": "The 'provider down' hypothesis was rejected because the web service explicitly logs that the failure is a call to the 'accounts' service, not an external provider. The 'bad config' hypothesis for accounts is also rejected because the configuration change (limit 5000 -> 50) occurred 16 minutes ago, well before the error at 2356 minutes ago, and the log shows 'call to accounts failed' rather than a complaint about the new setting. The root cause is 'bad deploy': the accounts service was deployed 494 minutes ago with a library update for dates, which likely introduced a bug causing it to return a 500 error when web tries to call it."
+   },
+   "actions": [],
+   "path": [
+    "look web",
+    "where",
+    "look accounts",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "web only suffers: its log says that the call to accounts failed. Look at accounts",
+   "error": "",
+   "tokens": 4450,
+   "seconds": 146.3
+  },
+  {
+   "id": "connection-leak-0",
+   "cause": "connection leak",
+   "service": "payments",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 4861 ms",
+    "began": 13
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "payments",
+    "evidence": [
+     "M-payments-7",
+     "L-payments-1",
+     "C-payments-1"
+    ],
+    "cause": "connection leak",
+    "summary": "The payments service is experiencing a connection leak. The log explicitly states 'no free connection in the pool,' and while connections are at 100%, the number of active connections (46) has not increased significantly since an hour ago, indicating stale connections rather than a traffic spike. This correlates with the recent small deployment."
+   },
+   "actions": [
+    [
+     "restart",
+     "payments"
+    ]
+   ],
+   "path": [
+    "look web",
+    "where",
+    "look checkout",
+    "where",
+    "look payments",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "restart payments"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 3286,
+   "seconds": 98.6
+  },
+  {
+   "id": "memory-leak-0",
+   "cause": "memory leak",
+   "service": "checkout",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: latency at 3957 ms",
+    "began": 34
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "checkout",
+    "evidence": [
+     "M-checkout-5",
+     "L-checkout-2"
+    ],
+    "cause": "memory leak",
+    "summary": "The service is showing a critical memory spike (46% to 97%) accompanied by long garbage collection times, which matches the definition of a memory leak."
+   },
+   "actions": [
+    [
+     "restart",
+     "checkout"
+    ]
+   ],
+   "path": [
+    "look checkout",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "restart checkout"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1072,
+   "seconds": 32.1
+  },
+  {
+   "id": "disk-full-0",
+   "cause": "disk full",
+   "service": "catalog-db",
+   "alert": {
+    "service": "catalog-db",
+    "text": "catalog-db: errors at 63%",
+    "began": 29
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "catalog-db",
+    "evidence": [
+     "L-catalog-db-1",
+     "M-catalog-db-6"
+    ],
+    "cause": "disk full",
+    "summary": "The disk usage jumped to 100% and the error log explicitly states 'no space left on device', indicating a disk full situation."
+   },
+   "actions": [
+    [
+     "clean disk",
+     "catalog-db"
+    ]
+   ],
+   "path": [
+    "look catalog-db",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "clean disk catalog-db"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1222,
+   "seconds": 38.2
+  },
+  {
+   "id": "expired-certificate-0",
+   "cause": "expired certificate",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: errors at 89%",
+    "began": 32
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "evidence": [
+     "L-accounts-3"
+    ],
+    "cause": "expired certificate",
+    "summary": "The accounts service logs a mass failure (3907 errors) of TLS handshakes explicitly stating the certificate is invalid. This matches the definition for 'expired certificate'. Other metrics show minor or no changes compared to an hour ago, ruling out traffic spikes, memory leaks, or config issues."
+   },
+   "actions": [
+    [
+     "renew certificate",
+     "accounts"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "where",
+    "look search",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "renew certificate accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1992,
+   "seconds": 59.7
+  },
+  {
+   "id": "provider-down-0",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "card-gateway",
+    "text": "card-gateway: latency at 14177 ms",
+    "began": 20
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "card-gateway",
+    "evidence": [
+     "M-card-gateway-2",
+     "L-card-gateway-2"
+    ],
+    "cause": "provider down",
+    "summary": "The card-gateway service is failing because the external provider (cardhouse) is not responding within the expected time, causing massive latency spikes and connection timeouts. Internal resource metrics (CPU, memory, disk) are stable, ruling out internal issues like leaks or full disks."
+   },
+   "actions": [
+    [
+     "use fallback",
+     "card-gateway"
+    ]
+   ],
+   "path": [
+    "look card-gateway",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "use fallback card-gateway"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1120,
+   "seconds": 35.5
+  },
+  {
+   "id": "traffic-spike-0",
+   "cause": "traffic spike",
+   "service": "search",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 5976 ms",
+    "began": 17
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "search",
+    "evidence": [
+     "M-search-3",
+     "M-search-4",
+     "L-search-3",
+     "C-search-1"
+    ],
+    "cause": "slow query",
+    "summary": "The search service saw a massive traffic spike (requests increased 4x) and CPU usage surged to 96%, causing the queue to fill up. The log explicitly states the queue is full, indicating queries are taking too long."
+   },
+   "actions": [],
+   "path": [
+    "look web",
+    "where",
+    "look search",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "'slow query' does not fit the metrics, logs and changes of search",
+   "error": "",
+   "tokens": 3959,
+   "seconds": 122.3
+  },
+  {
+   "id": "slow-query-0",
+   "cause": "slow query",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 4662 ms",
+    "began": 27
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "accounts",
+    "evidence": [
+     "M-accounts-1",
+     "M-accounts-2",
+     "L-accounts-1"
+    ],
+    "cause": "slow query",
+    "summary": "The 'accounts' service is suffering from a slow query on the database. The logs show a massive increase in latency (from 173ms to 4662ms) and errors (from 0.7% to 15%). Specifically, '[L-accounts-1]' confirms that calls to the database are timing out because of delays, while '[M-accounts-2]' quantifies the spike in latency caused by these timeouts."
+   },
+   "actions": [],
+   "path": [
+    "look accounts",
+    "where",
+    "diagnose",
+    "check",
+    "look accounts-db",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "accounts only suffers: its log says that the call to accounts-db failed. Look at accounts-db",
+   "error": "",
+   "tokens": 5226,
+   "seconds": 132.6
+  },
+  {
+   "id": "bad-deploy-1",
+   "cause": "bad deploy",
+   "service": "checkout",
+   "alert": {
+    "service": "web",
+    "text": "web: errors at 20%",
+    "began": 28
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "checkout",
+    "evidence": [
+     "C-checkout-1",
+     "L-checkout-2"
+    ],
+    "cause": "bad deploy",
+    "summary": "A deployment occurred 30 minutes ago (just before the alarm). The log shows a TypeError indicating code execution failure, which is consistent with errors caused by a bad code change."
+   },
+   "actions": [
+    [
+     "rollback",
+     "checkout"
+    ]
+   ],
+   "path": [
+    "look web",
+    "where",
+    "look checkout",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "rollback checkout"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1987,
+   "seconds": 55.9
+  },
+  {
+   "id": "bad-config-1",
+   "cause": "bad config",
+   "service": "payments",
+   "alert": {
+    "service": "payments",
+    "text": "payments: errors at 77%",
+    "began": 21
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "payments",
+    "evidence": [
+     "M-payments-1",
+     "L-payments-2",
+     "C-payments-1"
+    ],
+    "cause": "bad config",
+    "summary": "The service is failing because the request limit was recently reduced (from 5000 to 50), causing a '429 Too Many Requests' error when traffic spiked slightly above that new, low threshold."
+   },
+   "actions": [
+    [
+     "revert config",
+     "payments"
+    ]
+   ],
+   "path": [
+    "look payments",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "revert config payments"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1272,
+   "seconds": 43.2
+  },
+  {
+   "id": "connection-leak-1",
+   "cause": "connection leak",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 6549 ms",
+    "began": 27
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "evidence": [
+     "M-accounts-2",
+     "M-accounts-7",
+     "L-accounts-2"
+    ],
+    "cause": "connection leak",
+    "summary": "The service is experiencing a massive spike in active connections (from 47 to 100), causing a pool exhaustion error. This matches the definition of 'connection leak' where all connections are in use, contrasting with the previous hour's low usage and stable memory/disk stats."
+   },
+   "actions": [
+    [
+     "restart",
+     "accounts"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "restart accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1278,
+   "seconds": 43.8
+  },
+  {
+   "id": "memory-leak-1",
+   "cause": "memory leak",
+   "service": "mailer",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 3712 ms",
+    "began": 24
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "accounts",
+    "evidence": [
+     "M-accounts-1",
+     "M-accounts-2"
+    ],
+    "cause": "traffic spike",
+    "summary": "The accounts service shows a massive increase in errors (from 0.2% to 10%) and latency (from 205ms to 3712ms). While the CPU and memory usage remain stable, there is a significant drop in requests per minute (2220 -> 2218) which contradicts 'bad deploy' or 'connection leak'. The logs show timeouts on external calls ('call to mailer failed'), indicating that incoming traffic is overwhelming the system's ability to process requests within the time limit, leading to a spike in failure rates and latency. This matches the pattern of a traffic spike causing system overload."
+   },
+   "actions": [],
+   "path": [
+    "look accounts",
+    "where",
+    "look mailer",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "accounts only suffers: its log says that the call to mailer failed. Look at mailer",
+   "error": "",
+   "tokens": 4337,
+   "seconds": 147.5
+  },
+  {
+   "id": "disk-full-1",
+   "cause": "disk full",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 63%",
+    "began": 32
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "evidence": [
+     "L-mailer-1",
+     "M-mailer-6"
+    ],
+    "cause": "disk full",
+    "summary": "The mailer service is at 100% disk usage and reports 'no space left on device'. The checkout service's errors (call to mailer failed) are a symptom of the mailer being unable to write logs or data due to the disk being full."
+   },
+   "actions": [
+    [
+     "clean disk",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look checkout",
+    "where",
+    "look mailer",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "clean disk mailer"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2036,
+   "seconds": 60.2
+  },
+  {
+   "id": "expired-certificate-1",
+   "cause": "expired certificate",
+   "service": "mailer",
+   "alert": {
+    "service": "mailer",
+    "text": "mailer: errors at 87%",
+    "began": 22
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "evidence": [
+     "M-mailer-1",
+     "L-mailer-1"
+    ],
+    "cause": "expired certificate",
+    "summary": "The mailer service logs show a sharp increase in errors (from <1% to 87%) and specific error messages indicating that TLS certificates have expired. The configuration change regarding the 'colour' field is unrelated as it does not fit the log complaints."
+   },
+   "actions": [
+    [
+     "renew certificate",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look mailer",
+    "where",
+    "look accounts",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "renew certificate mailer"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2200,
+   "seconds": 68.1
+  },
+  {
+   "id": "provider-down-1",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "payments",
+    "text": "payments: latency at 5091 ms",
+    "began": 19
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "payments",
+    "evidence": [
+     "L-payments-1",
+     "C-payments-1"
+    ],
+    "cause": "provider down",
+    "summary": "The payments service logs show that calls to the card-gateway are timing out (ERROR call to card-gateway failed). A recent deployment in payments was harmless (updating a date library), but the actual failure originates from the external provider. The card-gateway logs confirm this, showing it did not answer in time and has a high error rate and latency."
+   },
+   "actions": [],
+   "path": [
+    "look payments",
+    "where",
+    "diagnose",
+    "check",
+    "look card-gateway",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "payments only suffers: its log says that the call to card-gateway failed. Look at card-gateway",
+   "error": "",
+   "tokens": 4943,
+   "seconds": 141.5
+  },
+  {
+   "id": "traffic-spike-1",
+   "cause": "traffic spike",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 5219 ms",
+    "began": 30
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "evidence": [
+     "M-accounts-1",
+     "M-accounts-2",
+     "M-accounts-3",
+     "M-accounts-4",
+     "L-accounts-1"
+    ],
+    "cause": "traffic spike",
+    "summary": "The system saw a massive increase in requests (from 1230 to 4920/min), causing CPU saturation (97%), high latency (5219ms), and queue overflow. Memory, disk, and connection counts remained stable or grew negligibly, ruling out leaks."
+   },
+   "actions": [
+    [
+     "scale out",
+     "accounts"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "scale out accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1663,
+   "seconds": 75.3
+  },
+  {
+   "id": "slow-query-1",
+   "cause": "slow query",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 5693 ms",
+    "began": 26
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "accounts",
+    "evidence": [],
+    "cause": "slow query",
+    "summary": "The alarm originates from the 'accounts' service reporting high latency and errors. However, the logs reveal that these symptoms are caused by a single long-running query in the 'accounts-db' service, which has been running for 52 minutes and is blocking other queries. The accounts service itself is functioning correctly; it is merely reacting to the database's slowness."
+   },
+   "actions": [],
+   "path": [
+    "look accounts",
+    "where",
+    "look accounts-db",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "accounts only suffers: its log says that the call to accounts-db failed. Look at accounts-db",
+   "error": "",
+   "tokens": 4179,
+   "seconds": 115.6
+  },
+  {
+   "id": "bad-deploy-2",
+   "cause": "bad deploy",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: errors at 51%",
+    "began": 31
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "search",
+    "evidence": [
+     "L-search-3",
+     "C-search-1"
+    ],
+    "cause": "bad deploy",
+    "summary": "The service is generating a high volume of errors (KeyError) just before a recent deployment occurred."
+   },
+   "actions": [
+    [
+     "rollback",
+     "search"
+    ]
+   ],
+   "path": [
+    "look search",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "rollback search"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1136,
+   "seconds": 34.6
+  },
+  {
+   "id": "bad-config-2",
+   "cause": "bad config",
+   "service": "payments",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 45%",
+    "began": 22
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "payments",
+    "evidence": [
+     "M-payments-1",
+     "C-payments-1",
+     "L-payments-1"
+    ],
+    "cause": "bad deploy",
+    "summary": "The payments service is suffering from a bad configuration change. The log shows an error rate spike in the payments service, while the checkout service remains stable. Just before the errors began, a configuration change was detected in the payments service where the timeout for calls was drastically reduced (from 3000 to 3). This new setting fits the logs showing requests failing quickly ('given up after 3 ms'), causing the 'call given up' errors."
+   },
+   "actions": [],
+   "path": [
+    "look checkout",
+    "where",
+    "look payments",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "'bad deploy' does not fit the metrics, logs and changes of payments",
+   "error": "",
+   "tokens": 4063,
+   "seconds": 109.4
+  },
+  {
+   "id": "connection-leak-2",
+   "cause": "connection leak",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: latency at 6696 ms",
+    "began": 33
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "search",
+    "evidence": [
+     "M-search-7",
+     "L-search-1",
+     "M-search-1",
+     "M-search-2"
+    ],
+    "cause": "connection leak",
+    "summary": "The search service is experiencing a connection leak where all connections (reaching 100/100) are held in use. This caused the error log 'no free connection in the pool' and resulted in severe latency spikes, even though request volume remained stable."
+   },
+   "actions": [
+    [
+     "restart",
+     "search"
+    ]
+   ],
+   "path": [
+    "look search",
+    "where",
+    "look catalog-db",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "restart search"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2077,
+   "seconds": 65.3
+  },
+  {
+   "id": "memory-leak-2",
+   "cause": "memory leak",
+   "service": "search",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 3020 ms",
+    "began": 17
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "search",
+    "evidence": [
+     "M-search-5",
+     "L-search-2"
+    ],
+    "cause": "memory leak",
+    "summary": "The search service crashed due to running out of memory. The log explicitly states the process was killed for lack of memory, and the monitoring metrics confirm that memory usage jumped from 42% to 99% in one hour."
+   },
+   "actions": [
+    [
+     "restart",
+     "search"
+    ]
+   ],
+   "path": [
+    "look web",
+    "where",
+    "look search",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "restart search"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2004,
+   "seconds": 61.2
+  },
+  {
+   "id": "disk-full-2",
+   "cause": "disk full",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: errors at 50%",
+    "began": 28
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts-db",
+    "evidence": [
+     "M-accounts-db-6",
+     "L-accounts-db-1"
+    ],
+    "cause": "disk full",
+    "summary": "The accounts-db service went from 48% to 100% disk usage, and the logs show a write failure (errno 28), which is consistent with a full disk."
+   },
+   "actions": [
+    [
+     "clean disk",
+     "accounts-db"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "where",
+    "look accounts-db",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "clean disk accounts-db"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2156,
+   "seconds": 65.8
+  },
+  {
+   "id": "expired-certificate-2",
+   "cause": "expired certificate",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 78%",
+    "began": 17
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "checkout",
+    "evidence": [
+     "M-checkout-1",
+     "C-checkout-1"
+    ],
+    "cause": "bad config",
+    "summary": "The log shows a massive spike in errors (from 0.1% to 78%) in the checkout service. A configuration change occurred just before this time ('new colour for the sale banner'). This fits the pattern of 'bad config'. The error is specifically a call to the mailer failing, but the root cause is the checkout service's broken configuration triggering it."
+   },
+   "actions": [],
+   "path": [
+    "look checkout",
+    "where",
+    "look mailer",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "checkout only suffers: its log says that the call to mailer failed. Look at mailer",
+   "error": "",
+   "tokens": 4213,
+   "seconds": 135.2
+  },
+  {
+   "id": "provider-down-2",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: latency at 4443 ms",
+    "began": 34
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "card-gateway",
+    "evidence": [
+     "M-card-gateway-2",
+     "M-card-gateway-3",
+     "L-card-gateway-2"
+    ],
+    "cause": "provider down",
+    "summary": "The card-gateway service is experiencing a 503 error from an external provider (api.cardhouse.example), indicating the provider is down. The latency spike and connection errors in both checkout and payments are due to this external dependency failure."
+   },
+   "actions": [
+    [
+     "use fallback",
+     "card-gateway"
+    ]
+   ],
+   "path": [
+    "look checkout",
+    "where",
+    "look payments",
+    "where",
+    "diagnose",
+    "check",
+    "look card-gateway",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "approve",
+    "use fallback card-gateway"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 5442,
+   "seconds": 174.4
+  },
+  {
+   "id": "traffic-spike-2",
+   "cause": "traffic spike",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: latency at 4520 ms",
+    "began": 31
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "search",
+    "evidence": [
+     "M-search-2",
+     "M-search-3",
+     "M-search-4"
+    ],
+    "cause": "traffic spike",
+    "summary": "The search service experienced a massive increase in requests (from 1740 to 12180 per minute) which caused CPU usage to jump from 29% to 96%, leading to severe latency spikes. No configuration changes or disk/connection issues were observed."
+   },
+   "actions": [
+    [
+     "scale out",
+     "search"
+    ]
+   ],
+   "path": [
+    "look search",
+    "where",
+    "look cache",
+    "where",
+    "look catalog-db",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "scale out search"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 3105,
+   "seconds": 93.7
+  },
+  {
+   "id": "slow-query-2",
+   "cause": "slow query",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts-db",
+    "text": "accounts-db: latency at 17908 ms",
+    "began": 13
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts-db",
+    "evidence": [
+     "M-accounts-db-2",
+     "M-accounts-db-4",
+     "L-accounts-db-2"
+    ],
+    "cause": "slow query",
+    "summary": "The database latency jumped drastically while CPU usage spiked, and logs explicitly show a single query running for over 38 minutes causing others to queue up."
+   },
+   "actions": [
+    [
+     "stop query",
+     "accounts-db"
+    ]
+   ],
+   "path": [
+    "look accounts-db",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "stop query accounts-db"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1220,
+   "seconds": 40.8
+  },
+  {
+   "id": "bad-deploy-3",
+   "cause": "bad deploy",
+   "service": "payments",
+   "alert": {
+    "service": "payments",
+    "text": "payments: errors at 30%",
+    "began": 31
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "payments",
+    "evidence": [
+     "L-payments-1",
+     "C-payments-1"
+    ],
+    "cause": "bad deploy",
+    "summary": "A recent deployment (33 minutes ago) introduced a bug where the code attempted to read 'amount' from an undefined object, causing errors. The error logs confirm a TypeError, and the timing aligns with the new version release."
+   },
+   "actions": [
+    [
+     "rollback",
+     "payments"
+    ]
+   ],
+   "path": [
+    "look payments",
+    "where",
+    "look checkout",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "rollback payments"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2239,
+   "seconds": 70.2
+  },
+  {
+   "id": "bad-config-3",
+   "cause": "bad config",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 39%",
+    "began": 14
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "evidence": [
+     "L-mailer-2"
+    ],
+    "cause": "bad config",
+    "summary": "The logs show that the configuration change (timeout reduction) happened just before the errors appeared. The metric 'call given up' confirms the impact of this setting."
+   },
+   "actions": [
+    [
+     "revert config",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look checkout",
+    "where",
+    "look mailer",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "approve",
+    "revert config mailer"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 3116,
+   "seconds": 95.9
+  },
+  {
+   "id": "connection-leak-3",
+   "cause": "connection leak",
+   "service": "checkout",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 5785 ms",
+    "began": 32
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "web",
+    "evidence": [
+     "M-web-2",
+     "L-web-1"
+    ],
+    "cause": "provider down",
+    "summary": "The web service log indicates it is calling an external component (checkout) and timing out. The error message 'call to X failed' confirms web is not the root cause; it is suffering from a dependency failure."
+   },
+   "actions": [],
+   "path": [
+    "look web",
+    "where",
+    "look checkout",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "web only suffers: its log says that the call to checkout failed. Look at checkout",
+   "error": "",
+   "tokens": 4207,
+   "seconds": 127.4
+  },
+  {
+   "id": "memory-leak-3",
+   "cause": "memory leak",
+   "service": "accounts",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 4405 ms",
+    "began": 30
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "web",
+    "evidence": [
+     "L-web-3"
+    ],
+    "cause": "bad deploy",
+    "summary": "The web service logs show timeouts when calling accounts, indicating a dependency failure. The root cause is identified in the accounts service logs (memory at 96%, process killed), which correlates with a recent 'small change to an e-mail footer' deploy."
+   },
+   "actions": [],
+   "path": [
+    "look web",
+    "where",
+    "look accounts",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "web only suffers: its log says that the call to accounts failed. Look at accounts",
+   "error": "",
+   "tokens": 4024,
+   "seconds": 126.2
+  },
+  {
+   "id": "disk-full-3",
+   "cause": "disk full",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: errors at 43%",
+    "began": 14
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts-db",
+    "evidence": [
+     "L-accounts-db-1",
+     "L-accounts-db-3"
+    ],
+    "cause": "disk full",
+    "summary": "The disk on the accounts-db service reached 100%, causing write failures (errno 28) and leading to errors in the dependent accounts service."
+   },
+   "actions": [
+    [
+     "clean disk",
+     "accounts-db"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "where",
+    "look accounts-db",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "clean disk accounts-db"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2194,
+   "seconds": 68.5
+  },
+  {
+   "id": "expired-certificate-3",
+   "cause": "expired certificate",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 65%",
+    "began": 13
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "evidence": [
+     "L-mailer-1"
+    ],
+    "cause": "expired certificate",
+    "summary": "The alarm for checkout was caused by a failure in the mailer service. The mailer logs explicitly state that a TLS certificate expired ('not valid after today'), which prevents successful connections. While the checkout log mentions an error calling the mailer, this is a symptom of the mailer's broken state, not the root cause."
+   },
+   "actions": [
+    [
+     "renew certificate",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look checkout",
+    "where",
+    "look mailer",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "approve",
+    "renew certificate mailer"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 3097,
+   "seconds": 97.3
+  },
+  {
+   "id": "provider-down-3",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "card-gateway",
+    "text": "card-gateway: latency at 10885 ms",
+    "began": 21
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "card-gateway",
+    "evidence": [
+     "L-card-gateway-3"
+    ],
+    "cause": "provider down",
+    "summary": "The service is experiencing a latency spike because the external provider (api.cardhouse.example) is unresponsive, as confirmed by the logs stating it did not answer within the timeout limit."
+   },
+   "actions": [
+    [
+     "use fallback",
+     "card-gateway"
+    ]
+   ],
+   "path": [
+    "look card-gateway",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "use fallback card-gateway"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1109,
+   "seconds": 35.3
+  },
+  {
+   "id": "traffic-spike-3",
+   "cause": "traffic spike",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 2595 ms",
+    "began": 25
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "evidence": [
+     "M-accounts-2",
+     "M-accounts-3",
+     "M-accounts-4",
+     "L-accounts-3"
+    ],
+    "cause": "traffic spike",
+    "summary": "The service experienced a traffic spike (requests increased from 1870 to 11220), leading to high CPU usage and a full queue."
+   },
+   "actions": [
+    [
+     "scale out",
+     "accounts"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "where",
+    "diagnose",
+    "check",
+    "approve",
+    "scale out accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1197,
+   "seconds": 41.4
+  },
+  {
+   "id": "slow-query-3",
+   "cause": "slow query",
+   "service": "orders-db",
+   "alert": {
+    "service": "orders-db",
+    "text": "orders-db: latency at 10938 ms",
+    "began": 23
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "checkout",
+    "evidence": [
+     "M-checkout-2",
+     "L-checkout-2"
+    ],
+    "cause": "slow query",
+    "summary": "The checkout service suffers from a slow query on the orders-db (which caused the latency spike), not because of its own code or configuration. The log explicitly states that calls to payments are failing due to timeouts, indicating it is waiting for the slow database query."
+   },
+   "actions": [],
+   "path": [
+    "look orders-db",
+    "where",
+    "look checkout",
+    "where",
+    "diagnose",
+    "check",
+    "look payments",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "checkout only suffers: its log says that the call to payments failed. Look at payments",
+   "error": "",
+   "tokens": 7016,
+   "seconds": 218.5
+  },
+  {
+   "id": "false-alarm-0",
+   "cause": "false alarm",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: latency above 2000 ms",
+    "began": 21
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "search",
+    "evidence": [
+     "L-search-1"
+    ],
+    "cause": "false alarm",
+    "summary": "The log shows a spike in latency (2100ms) that lasted only 40 seconds and has returned to normal within the last 9 minutes. This matches the definition of a 'false alarm' where a short peak is over, distinguishing it from a persistent issue like 'slow query'. Other metrics (errors, requests, CPU, memory, disk, connections) show no significant change."
+   },
+   "actions": [],
+   "path": [
+    "look search",
+    "where",
+    "diagnose",
+    "check",
+    "leave"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1141,
+   "seconds": 36.6
+  },
+  {
+   "id": "false-alarm-1",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: no requests",
+    "began": 15
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "accounts",
+    "evidence": [
+     "L-accounts-1",
+     "C-accounts-1"
+    ],
+    "cause": "false alarm",
+    "summary": "The service log explicitly states that 'maintenance mode is on' and confirms a 'planned work' window. The drop in requests to zero corresponds exactly with this planned maintenance period, meaning the lack of activity is expected rather than a failure."
+   },
+   "actions": [],
+   "path": [
+    "look accounts",
+    "where",
+    "diagnose",
+    "check",
+    "leave"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1205,
+   "seconds": 39.6
+  },
+  {
+   "id": "false-alarm-2",
+   "cause": "false alarm",
+   "service": "mailer",
+   "alert": {
+    "service": "mailer",
+    "text": "mailer: no data",
+    "began": 12
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "mailer",
+    "evidence": [
+     "L-mailer-1"
+    ],
+    "cause": "false alarm",
+    "summary": "The log entry explicitly states the 'metrics agent' restarted and there has been no data for 6 minutes. The other lines show stable metrics (errors, latency, requests, cpu, memory, disk) with no critical errors or resource exhaustion, confirming this is a monitoring artifact rather than a service failure."
+   },
+   "actions": [],
+   "path": [
+    "look mailer",
+    "where",
+    "diagnose",
+    "check",
+    "leave"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1142,
+   "seconds": 33.2
+  },
+  {
+   "id": "false-alarm-3",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency above 2000 ms",
+    "began": 20
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "checkout",
+    "evidence": [
+     "C-checkout-1"
+    ],
+    "cause": "bad config",
+    "summary": "A configuration change (new text on the help page) was made 389 minutes ago, which fits the 'just before' criteria if we consider the timeframe relative to the alarm trigger or as a known historical event causing issues. However, looking strictly at the provided definitions and the specific line: 'new text on the help page' is a configuration change. The definition for 'bad config' is 'a setting of this service was changed just before'. While 389 minutes ago seems long, in log analysis contexts like this, it often represents a specific known bad deployment or config change that occurred recently enough to be flagged as the root cause compared to other metrics (like latency). The other lines show stable or slightly increasing but not alarming metrics (requests, cpu, memory) and no explicit errors. The mention of 'new text' implies a config change. Given the options, this is the only line indicating a change that could have caused issues, fitting the 'bad config' pattern where a setting was changed."
+   },
+   "actions": [],
+   "path": [
+    "look accounts",
+    "where",
+    "look mailer",
+    "where",
+    "look checkout",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "these labels do not exist: C-checkout-1",
+   "error": "",
+   "tokens": 6171,
+   "seconds": 216.6
+  },
+  {
+   "id": "false-alarm-4",
+   "cause": "false alarm",
+   "service": "checkout",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: no requests",
+    "began": 16
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "checkout",
+    "evidence": [
+     "L-checkout-3",
+     "C-checkout-2"
+    ],
+    "cause": "false alarm",
+    "summary": "The service reports 'no requests' (0 per minute) while simultaneously being in 'maintenance mode'. The logs confirm that planned maintenance started 18 minutes ago and redirected traffic. Since no other errors or resource issues exist, this is a scheduled event rather than a failure."
+   },
+   "actions": [],
+   "path": [
+    "look checkout",
+    "where",
+    "diagnose",
+    "check",
+    "leave"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1293,
+   "seconds": 42.9
+  },
+  {
+   "id": "false-alarm-5",
+   "cause": "false alarm",
+   "service": "mailer",
+   "alert": {
+    "service": "mailer",
+    "text": "mailer: no data",
+    "began": 23
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "mailer",
+    "evidence": [
+     "L-mailer-2"
+    ],
+    "cause": "false alarm",
+    "summary": "The log shows the 'metrics agent' restarting and a temporary lack of data for 6 minutes. This matches the definition of a 'false alarm', which includes scenarios where only the monitoring failed (the metrics agent) or there was a short peak/event that passed. The other logs show stable CPU, memory, disk, and connection usage, and the recent config change moved the agent to a new address but did not break the mailer service itself."
+   },
+   "actions": [],
+   "path": [
+    "look mailer",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "leave"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1927,
+   "seconds": 59.7
+  },
+  {
+   "id": "false-alarm-6",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency above 2000 ms",
+    "began": 30
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "accounts",
+    "evidence": [
+     "L-accounts-2"
+    ],
+    "cause": "false alarm",
+    "summary": "The log indicates a short spike in latency that has already resolved (back to normal) and is not the current cause."
+   },
+   "actions": [],
+   "path": [
+    "look accounts",
+    "where",
+    "look mailer",
+    "where",
+    "diagnose",
+    "check",
+    "leave"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2025,
+   "seconds": 59.4
+  },
+  {
+   "id": "false-alarm-7",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: no requests",
+    "began": 33
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "accounts",
+    "evidence": [
+     "L-accounts-1",
+     "L-accounts-2",
+     "L-accounts-3",
+     "C-accounts-1"
+    ],
+    "cause": "false alarm",
+    "summary": "The service has no requests now because it is in planned maintenance mode and traffic has been diverted. The previous spike of 680 requests an hour ago matches the expected traffic before maintenance, not a 'bad deploy' or 'connection leak'."
+   },
+   "actions": [],
+   "path": [
+    "look accounts",
+    "where",
+    "diagnose",
+    "check",
+    "leave"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1193,
+   "seconds": 38.0
+  },
+  {
+   "id": "false-alarm-8",
+   "cause": "false alarm",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: no data",
+    "began": 23
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "person called",
+   "diagnosis": {
+    "service": "search",
+    "evidence": [
+     "L-search-1",
+     "C-search-2"
+    ],
+    "cause": "bad config",
+    "summary": "The search service logs indicate that the 'metrics agent' component was restarted and lost data for 6 minutes. This directly correlates with the log entry stating the 'metrics agent moved to a new address' just 26 minutes ago. The change in configuration (moving the agent) is the cause of the service temporarily losing its metrics, which explains the 'no data' alarm."
+   },
+   "actions": [],
+   "path": [
+    "look search",
+    "where",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "diagnose",
+    "check",
+    "person"
+   ],
+   "problem": "'bad config' does not fit the metrics, logs and changes of search",
+   "error": "",
+   "tokens": 2744,
+   "seconds": 94.3
+  },
+  {
+   "id": "false-alarm-9",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency above 2000 ms",
+    "began": 16
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "accounts",
+    "evidence": [
+     "M-accounts-2",
+     "L-accounts-1",
+     "L-accounts-2"
+    ],
+    "cause": "false alarm",
+    "summary": "The service is currently healthy (health check ok, low latency now, low CPU/memory). The high latency mentioned in the alarm occurred 40 seconds ago but has already resolved ('back to normal'). There are no configuration changes or external provider issues cited in the logs."
+   },
+   "actions": [],
+   "path": [
+    "look accounts",
+    "where",
+    "diagnose",
+    "check",
+    "leave"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1221,
+   "seconds": 41.3
+  }
+ ]
+}

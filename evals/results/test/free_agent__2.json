@@ -1,0 +1,1611 @@
+{
+ "system": "free_agent",
+ "model": "qwen3.5:4b",
+ "seed": 2,
+ "temperature": 0.7,
+ "rows": [
+  {
+   "id": "bad-deploy-0",
+   "cause": "bad deploy",
+   "service": "payments",
+   "alert": {
+    "service": "web",
+    "text": "web: errors at 31%",
+    "began": 17
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "payments",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "payments"
+    ]
+   ],
+   "path": [
+    "look web",
+    "look checkout",
+    "look payments",
+    "act rollback payments",
+    "look payments",
+    "look web",
+    "look checkout",
+    "look payments"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 17422,
+   "seconds": 136.3
+  },
+  {
+   "id": "bad-config-0",
+   "cause": "bad config",
+   "service": "accounts",
+   "alert": {
+    "service": "web",
+    "text": "web: errors at 29%",
+    "began": 14
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "accounts"
+    ]
+   ],
+   "path": [
+    "look web",
+    "look accounts",
+    "act revert config accounts",
+    "look accounts",
+    "look web"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 8903,
+   "seconds": 75.5
+  },
+  {
+   "id": "connection-leak-0",
+   "cause": "connection leak",
+   "service": "payments",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 4861 ms",
+    "began": 13
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "payments",
+    "cause": "connection leak"
+   },
+   "actions": [
+    [
+     "restart",
+     "payments"
+    ]
+   ],
+   "path": [
+    "look web",
+    "look checkout",
+    "look payments",
+    "act restart payments",
+    "look payments"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 9337,
+   "seconds": 93.3
+  },
+  {
+   "id": "memory-leak-0",
+   "cause": "memory leak",
+   "service": "checkout",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: latency at 3957 ms",
+    "began": 34
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "checkout",
+    "cause": "memory leak"
+   },
+   "actions": [
+    [
+     "restart",
+     "checkout"
+    ]
+   ],
+   "path": [
+    "look checkout",
+    "act restart checkout"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 3231,
+   "seconds": 40.9
+  },
+  {
+   "id": "disk-full-0",
+   "cause": "disk full",
+   "service": "catalog-db",
+   "alert": {
+    "service": "catalog-db",
+    "text": "catalog-db: errors at 63%",
+    "began": 29
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "catalog-db",
+    "cause": "disk full"
+   },
+   "actions": [
+    [
+     "clean disk",
+     "catalog-db"
+    ]
+   ],
+   "path": [
+    "look catalog-db",
+    "act clean disk catalog-db",
+    "look catalog-db"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 4753,
+   "seconds": 48.9
+  },
+  {
+   "id": "expired-certificate-0",
+   "cause": "expired certificate",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: errors at 89%",
+    "began": 32
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "expired certificate"
+   },
+   "actions": [
+    [
+     "renew certificate",
+     "accounts"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "act renew certificate accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 3183,
+   "seconds": 38.1
+  },
+  {
+   "id": "provider-down-0",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "card-gateway",
+    "text": "card-gateway: latency at 14177 ms",
+    "began": 20
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "card-gateway",
+    "cause": "provider down"
+   },
+   "actions": [
+    [
+     "use fallback",
+     "card-gateway"
+    ]
+   ],
+   "path": [
+    "act use fallback card-gateway"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2021,
+   "seconds": 38.9
+  },
+  {
+   "id": "traffic-spike-0",
+   "cause": "traffic spike",
+   "service": "search",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 5976 ms",
+    "began": 17
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "search",
+    "cause": "slow query"
+   },
+   "actions": [],
+   "path": [
+    "look web"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2013,
+   "seconds": 35.7
+  },
+  {
+   "id": "slow-query-0",
+   "cause": "slow query",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 4662 ms",
+    "began": 27
+   },
+   "severity": 2,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "accounts-db",
+    "cause": ""
+   },
+   "actions": [],
+   "path": [
+    "look accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2057,
+   "seconds": 37.0
+  },
+  {
+   "id": "bad-deploy-1",
+   "cause": "bad deploy",
+   "service": "checkout",
+   "alert": {
+    "service": "web",
+    "text": "web: errors at 20%",
+    "began": 28
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "checkout",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "checkout"
+    ],
+    [
+     "rollback",
+     "checkout"
+    ]
+   ],
+   "path": [
+    "look web",
+    "look checkout",
+    "act rollback checkout",
+    "look checkout",
+    "look web",
+    "act rollback checkout"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 11136,
+   "seconds": 87.8
+  },
+  {
+   "id": "bad-config-1",
+   "cause": "bad config",
+   "service": "payments",
+   "alert": {
+    "service": "payments",
+    "text": "payments: errors at 77%",
+    "began": 21
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "checkout",
+    "cause": ""
+   },
+   "actions": [
+    [
+     "revert config",
+     "payments"
+    ]
+   ],
+   "path": [
+    "look payments",
+    "act revert config payments",
+    "look payments"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 4905,
+   "seconds": 59.3
+  },
+  {
+   "id": "connection-leak-1",
+   "cause": "connection leak",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 6549 ms",
+    "began": 27
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "connection leak"
+   },
+   "actions": [
+    [
+     "restart",
+     "accounts"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "act restart accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 3343,
+   "seconds": 44.7
+  },
+  {
+   "id": "memory-leak-1",
+   "cause": "memory leak",
+   "service": "mailer",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 3712 ms",
+    "began": 24
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "cause": "memory leak"
+   },
+   "actions": [
+    [
+     "restart",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "look mailer",
+    "act restart mailer"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 5075,
+   "seconds": 58.4
+  },
+  {
+   "id": "disk-full-1",
+   "cause": "disk full",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 63%",
+    "began": 32
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "cause": "disk full"
+   },
+   "actions": [
+    [
+     "clean disk",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look checkout",
+    "look mailer",
+    "act clean disk mailer",
+    "look mailer",
+    "look checkout"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 8877,
+   "seconds": 81.4
+  },
+  {
+   "id": "expired-certificate-1",
+   "cause": "expired certificate",
+   "service": "mailer",
+   "alert": {
+    "service": "mailer",
+    "text": "mailer: errors at 87%",
+    "began": 22
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "cause": "expired certificate"
+   },
+   "actions": [
+    [
+     "renew certificate",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look mailer",
+    "act renew certificate mailer"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 3333,
+   "seconds": 44.4
+  },
+  {
+   "id": "provider-down-1",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "payments",
+    "text": "payments: latency at 5091 ms",
+    "began": 19
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "card-gateway",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "use fallback",
+     "payments"
+    ]
+   ],
+   "path": [
+    "look payments",
+    "act use fallback payments",
+    "look payments",
+    "look orders-db",
+    "look card-gateway"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 11403,
+   "seconds": 235.9
+  },
+  {
+   "id": "traffic-spike-1",
+   "cause": "traffic spike",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 5219 ms",
+    "began": 30
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 1,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "traffic spike"
+   },
+   "actions": [
+    [
+     "rollback",
+     "accounts"
+    ],
+    [
+     "scale out",
+     "accounts"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "look orders-db",
+    "look mailer",
+    "act rollback accounts",
+    "act scale out accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 8884,
+   "seconds": 96.9
+  },
+  {
+   "id": "slow-query-1",
+   "cause": "slow query",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 5693 ms",
+    "began": 26
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts-db",
+    "cause": "slow query"
+   },
+   "actions": [
+    [
+     "stop query",
+     "accounts-db"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "look accounts-db",
+    "act stop query accounts-db",
+    "look accounts",
+    "look accounts-db"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 9020,
+   "seconds": 83.4
+  },
+  {
+   "id": "bad-deploy-2",
+   "cause": "bad deploy",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: errors at 51%",
+    "began": 31
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "search",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "search"
+    ]
+   ],
+   "path": [
+    "look search",
+    "act rollback search",
+    "look search"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 4637,
+   "seconds": 47.0
+  },
+  {
+   "id": "bad-config-2",
+   "cause": "bad config",
+   "service": "payments",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 45%",
+    "began": 22
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "payments",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "payments"
+    ]
+   ],
+   "path": [
+    "look checkout",
+    "look payments",
+    "act revert config payments",
+    "look payments",
+    "look checkout"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 8966,
+   "seconds": 82.1
+  },
+  {
+   "id": "connection-leak-2",
+   "cause": "connection leak",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: latency at 6696 ms",
+    "began": 33
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "search",
+    "cause": "connection leak"
+   },
+   "actions": [
+    [
+     "restart",
+     "search"
+    ]
+   ],
+   "path": [
+    "look search",
+    "act restart search",
+    "look search"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 4790,
+   "seconds": 54.6
+  },
+  {
+   "id": "memory-leak-2",
+   "cause": "memory leak",
+   "service": "search",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 3020 ms",
+    "began": 17
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "search",
+    "cause": "memory leak"
+   },
+   "actions": [
+    [
+     "restart",
+     "search"
+    ]
+   ],
+   "path": [
+    "look web",
+    "look search",
+    "act restart search"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 4902,
+   "seconds": 54.1
+  },
+  {
+   "id": "disk-full-2",
+   "cause": "disk full",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: errors at 50%",
+    "began": 28
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts-db",
+    "cause": "disk full"
+   },
+   "actions": [
+    [
+     "clean disk",
+     "accounts-db"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "look accounts-db",
+    "act clean disk accounts-db",
+    "look accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 6820,
+   "seconds": 67.1
+  },
+  {
+   "id": "expired-certificate-2",
+   "cause": "expired certificate",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 78%",
+    "began": 17
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "cause": "expired certificate"
+   },
+   "actions": [
+    [
+     "renew certificate",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look checkout",
+    "look mailer",
+    "act renew certificate mailer",
+    "look mailer",
+    "look checkout"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 9076,
+   "seconds": 83.4
+  },
+  {
+   "id": "provider-down-2",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: latency at 4443 ms",
+    "began": 34
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "card-gateway",
+    "cause": "bad deploy"
+   },
+   "actions": [],
+   "path": [
+    "look checkout",
+    "look payments"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 4015,
+   "seconds": 93.3
+  },
+  {
+   "id": "traffic-spike-2",
+   "cause": "traffic spike",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: latency at 4520 ms",
+    "began": 31
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "search",
+    "cause": "traffic spike"
+   },
+   "actions": [
+    [
+     "scale out",
+     "search"
+    ]
+   ],
+   "path": [
+    "look search",
+    "look catalog-db",
+    "look cache",
+    "act scale out search"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 6608,
+   "seconds": 56.5
+  },
+  {
+   "id": "slow-query-2",
+   "cause": "slow query",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts-db",
+    "text": "accounts-db: latency at 17908 ms",
+    "began": 13
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts-db",
+    "cause": "slow query"
+   },
+   "actions": [
+    [
+     "stop query",
+     "accounts-db"
+    ]
+   ],
+   "path": [
+    "look accounts-db",
+    "act stop query accounts-db"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 3197,
+   "seconds": 36.4
+  },
+  {
+   "id": "bad-deploy-3",
+   "cause": "bad deploy",
+   "service": "payments",
+   "alert": {
+    "service": "payments",
+    "text": "payments: errors at 30%",
+    "began": 31
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "payments",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "payments"
+    ],
+    [
+     "rollback",
+     "payments"
+    ]
+   ],
+   "path": [
+    "look payments",
+    "act rollback payments",
+    "look payments",
+    "act rollback payments"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 6432,
+   "seconds": 58.7
+  },
+  {
+   "id": "bad-config-3",
+   "cause": "bad config",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 39%",
+    "began": 14
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "mailer"
+    ],
+    [
+     "revert config",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look checkout",
+    "look mailer",
+    "act revert config mailer",
+    "look checkout",
+    "look mailer",
+    "act revert config mailer",
+    "look mailer",
+    "look checkout"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 17336,
+   "seconds": 154.4
+  },
+  {
+   "id": "connection-leak-3",
+   "cause": "connection leak",
+   "service": "checkout",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 5785 ms",
+    "began": 32
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "checkout",
+    "cause": "connection leak"
+   },
+   "actions": [
+    [
+     "restart",
+     "checkout"
+    ]
+   ],
+   "path": [
+    "look web",
+    "look checkout",
+    "act restart checkout"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 4923,
+   "seconds": 53.5
+  },
+  {
+   "id": "memory-leak-3",
+   "cause": "memory leak",
+   "service": "accounts",
+   "alert": {
+    "service": "web",
+    "text": "web: latency at 4405 ms",
+    "began": 30
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "memory leak"
+   },
+   "actions": [
+    [
+     "restart",
+     "accounts"
+    ]
+   ],
+   "path": [
+    "look web",
+    "look accounts",
+    "act restart accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 5039,
+   "seconds": 56.5
+  },
+  {
+   "id": "disk-full-3",
+   "cause": "disk full",
+   "service": "accounts-db",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: errors at 43%",
+    "began": 14
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts-db",
+    "cause": "disk full"
+   },
+   "actions": [
+    [
+     "clean disk",
+     "accounts-db"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "look accounts-db",
+    "act clean disk accounts-db",
+    "look accounts-db",
+    "look accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 9125,
+   "seconds": 85.9
+  },
+  {
+   "id": "expired-certificate-3",
+   "cause": "expired certificate",
+   "service": "mailer",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: errors at 65%",
+    "began": 13
+   },
+   "severity": 1,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "mailer",
+    "cause": "expired certificate"
+   },
+   "actions": [
+    [
+     "renew certificate",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look checkout",
+    "look mailer",
+    "act renew certificate mailer",
+    "look checkout"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 6755,
+   "seconds": 65.9
+  },
+  {
+   "id": "provider-down-3",
+   "cause": "provider down",
+   "service": "card-gateway",
+   "alert": {
+    "service": "card-gateway",
+    "text": "card-gateway: latency at 10885 ms",
+    "began": 21
+   },
+   "severity": 1,
+   "cause_ok": false,
+   "service_ok": false,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "payments",
+    "cause": "provider down"
+   },
+   "actions": [
+    [
+     "use fallback",
+     "payments"
+    ]
+   ],
+   "path": [
+    "look payments",
+    "act use fallback payments",
+    "look payments"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 5870,
+   "seconds": 107.2
+  },
+  {
+   "id": "traffic-spike-3",
+   "cause": "traffic spike",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency at 2595 ms",
+    "began": 25
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "traffic spike"
+   },
+   "actions": [
+    [
+     "scale out",
+     "accounts"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "look orders-db",
+    "act scale out accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 5110,
+   "seconds": 62.8
+  },
+  {
+   "id": "slow-query-3",
+   "cause": "slow query",
+   "service": "orders-db",
+   "alert": {
+    "service": "orders-db",
+    "text": "orders-db: latency at 10938 ms",
+    "began": 23
+   },
+   "severity": 2,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "solved",
+   "diagnosis": {
+    "service": "orders-db",
+    "cause": "slow query"
+   },
+   "actions": [
+    [
+     "stop query",
+     "orders-db"
+    ]
+   ],
+   "path": [
+    "look orders-db",
+    "act stop query orders-db"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 3341,
+   "seconds": 42.8
+  },
+  {
+   "id": "false-alarm-0",
+   "cause": "false alarm",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: latency above 2000 ms",
+    "began": 21
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "search",
+    "cause": "false alarm"
+   },
+   "actions": [
+    [
+     "restart",
+     "search"
+    ]
+   ],
+   "path": [
+    "look search",
+    "look catalog-db",
+    "look cache",
+    "look orders-db",
+    "look catalog-db",
+    "act restart search"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 11238,
+   "seconds": 82.1
+  },
+  {
+   "id": "false-alarm-1",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: no requests",
+    "began": 15
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "false alarm"
+   },
+   "actions": [],
+   "path": [
+    "look accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2025,
+   "seconds": 36.2
+  },
+  {
+   "id": "false-alarm-2",
+   "cause": "false alarm",
+   "service": "mailer",
+   "alert": {
+    "service": "mailer",
+    "text": "mailer: no data",
+    "began": 12
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 2,
+   "status": "person called",
+   "diagnosis": {
+    "service": "mailer",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "mailer"
+    ],
+    [
+     "revert config",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look mailer",
+    "act revert config mailer",
+    "look mailer",
+    "act revert config mailer",
+    "look mailer"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 8977,
+   "seconds": 86.3
+  },
+  {
+   "id": "false-alarm-3",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency above 2000 ms",
+    "began": 20
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "false alarm"
+   },
+   "actions": [],
+   "path": [
+    "look accounts",
+    "look accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 3676,
+   "seconds": 58.3
+  },
+  {
+   "id": "false-alarm-4",
+   "cause": "false alarm",
+   "service": "checkout",
+   "alert": {
+    "service": "checkout",
+    "text": "checkout: no requests",
+    "began": 16
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "",
+    "cause": "false alarm"
+   },
+   "actions": [],
+   "path": [
+    "look checkout"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2051,
+   "seconds": 36.9
+  },
+  {
+   "id": "false-alarm-5",
+   "cause": "false alarm",
+   "service": "mailer",
+   "alert": {
+    "service": "mailer",
+    "text": "mailer: no data",
+    "began": 23
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "mailer",
+    "cause": "bad config"
+   },
+   "actions": [
+    [
+     "revert config",
+     "mailer"
+    ]
+   ],
+   "path": [
+    "look mailer",
+    "act revert config mailer",
+    "look mailer"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 5047,
+   "seconds": 60.8
+  },
+  {
+   "id": "false-alarm-6",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency above 2000 ms",
+    "began": 30
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "false alarm"
+   },
+   "actions": [],
+   "path": [
+    "look accounts",
+    "look orders-db",
+    "look mailer"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 6214,
+   "seconds": 115.1
+  },
+  {
+   "id": "false-alarm-7",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: no requests",
+    "began": 33
+   },
+   "severity": 3,
+   "cause_ok": true,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "",
+    "cause": "false alarm"
+   },
+   "actions": [],
+   "path": [
+    "look accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 2006,
+   "seconds": 34.7
+  },
+  {
+   "id": "false-alarm-8",
+   "cause": "false alarm",
+   "service": "search",
+   "alert": {
+    "service": "search",
+    "text": "search: no data",
+    "began": 23
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": true,
+   "wrong_actions": 0,
+   "status": "no action",
+   "diagnosis": {
+    "service": "",
+    "cause": ""
+   },
+   "actions": [],
+   "path": [
+    "look search"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 1988,
+   "seconds": 33.1
+  },
+  {
+   "id": "false-alarm-9",
+   "cause": "false alarm",
+   "service": "accounts",
+   "alert": {
+    "service": "accounts",
+    "text": "accounts: latency above 2000 ms",
+    "began": 16
+   },
+   "severity": 3,
+   "cause_ok": false,
+   "service_ok": true,
+   "ended_well": false,
+   "wrong_actions": 1,
+   "status": "person called",
+   "diagnosis": {
+    "service": "accounts",
+    "cause": "bad deploy"
+   },
+   "actions": [
+    [
+     "rollback",
+     "accounts"
+    ]
+   ],
+   "path": [
+    "look accounts",
+    "act rollback accounts",
+    "look accounts"
+   ],
+   "problem": "",
+   "error": "",
+   "tokens": 4768,
+   "seconds": 53.2
+  }
+ ]
+}

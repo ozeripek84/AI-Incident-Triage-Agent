@@ -1,0 +1,50 @@
+[project]
+name = "ai-incident-triage-agent"
+version = "0.1.0"
+description = "Takes an alert at night, looks where the trail leads, names the cause with evidence, asks before it touches anything, and checks that it helped."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "langchain>=1.7",
+    "langchain-ollama>=1.2",
+    "langgraph>=1.3",
+]
+
+[project.optional-dependencies]
+openai = ["langchain-openai>=1.0"]
+anthropic = ["langchain-anthropic>=1.0"]
+
+[project.urls]
+Repository = "https://github.com/ozeripek84/AI-Incident-Triage-Agent"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/triage"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"evals/*.py" = ["E501"]
+"src/triage/world.py" = ["E501"]  # tables of texts
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["evals"]
+
+[dependency-groups]
+dev = [
+    "langchain-anthropic>=1.0",
+    "langchain-openai>=1.0",
+    "pytest>=8",
+    "ruff>=0.14",
+]
